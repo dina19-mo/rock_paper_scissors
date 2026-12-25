@@ -58,3 +58,4 @@ py -3.11 rps_game.py
 - The data comes from one person, so accuracy for other people may be lower.
 - Paper and Scissors are the most confused pair.
 - Requires a webcam and runs locally (it does not run in Google Colab).
+## See [Rock_Paper_Scissors_Final_Report] for full results and methodology.
