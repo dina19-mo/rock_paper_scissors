@@ -1,6 +1,14 @@
 # Rock Paper Scissors with Machine Learning
 
-A webcam game where you play Rock, Paper, Scissors against the computer. The camera detects your hand with MediaPipe, and a classical ML model (SVM, KNN, Random Forest or Logistic Regression) recognizes your gesture ----> See [Rock_Paper_Scissors_Final_Report] for full results and methodology.
+A webcam game where you play Rock, Paper, Scissors against the computer. The camera detects your hand with MediaPipe, and a classical ML model (SVM, KNN, Random Forest or Logistic Regression) recognizes your gesture.
+
+## Quick Start (Windows)
+
+1. Download this repository (Code → Download ZIP) and extract it.
+2. Make sure **Python 3.11** is installed. If not, get it from [python.org](https://www.python.org/downloads/release/python-3119/) and tick **Add python.exe to PATH** during install.
+3. Double-click **`install_and_run.bat`**.
+
+The file will install the required libraries (first time only, may take a few minutes), then start the game. You need a webcam.
 
 ## Results
 
@@ -8,20 +16,12 @@ A webcam game where you play Rock, Paper, Scissors against the computer. The cam
 - Leave-one-session-out evaluation with the SVM (RBF): mean accuracy 98.4%, lowest session 88.3%.
 - Final test split: SVM 99.4%, KNN 99.4%, Random Forest 98.7%, Logistic Regression 98.9%.
 
-## Requirements
+Full details are in [Final_Report.pdf](Final_Report.pdf).
 
-- Python 3.11 (MediaPipe does not work with newer versions used here)
-- A webcam
-
-## Setup
+## Manual Setup (for developers)
 
 ```bash
 py -3.11 -m pip install -r requirements.txt
-```
-
-## Run the game
-
-```bash
 py -3.11 rps_game.py
 ```
 
@@ -46,6 +46,7 @@ py -3.11 rps_game.py
 
 ## Project structure
 
+- `install_and_run.bat`: installs the libraries and starts the game (Windows).
 - `rps_game.py`: the game.
 - `features.py`: normalizes the 21 hand landmarks (wrist as origin, scaled by the largest distance).
 - `collect_data.py`: records hand samples into a CSV file.
