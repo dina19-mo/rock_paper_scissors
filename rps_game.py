@@ -12,6 +12,8 @@ BEATS = {"rock": "scissors", "scissors": "paper", "paper": "rock"}
 COUNTER = {v: k for k, v in BEATS.items()}  # the move that beats the given move
 
 COUNTDOWN = 3
+DECISION_WINDOW = 1.0    # only the last second of the countdown decides the move
+MIN_VOTES = 5            # at least this many confident frames in that window
 RESULT_TIME = 3
 WIN_SCORE = 5            # first to reach this score wins, change to 10 if you want
 CONF_THRESHOLD = 0.70    # below this confidence the hand is "unclear" and is not counted
@@ -41,7 +43,7 @@ FONT = cv2.FONT_HERSHEY_SIMPLEX
 
 score = {"player": 0, "computer": 0, "draw": 0}           # session score
 totals = {"wins": 0, "losses": 0, "draws": 0}             # all-time (memory only)
-history = collections.deque(maxlen=60)                    # predictions during countdown
+history = []                                              # (timestamp, prediction) during countdown
 player_history = []                                       # your move in every past round
 state = "idle"                                            # idle -> countdown -> result -> (idle or gameover)
 state_start = 0.0
@@ -79,6 +81,16 @@ def classify(raw):
     if probs[best] >= CONF_THRESHOLD:
         return current_model().classes_[best]
     return None
+
+
+def decide_from_window():
+    # Only frames from the LAST second of the countdown are counted
+    window_start = state_start + COUNTDOWN - DECISION_WINDOW
+    votes = collections.Counter(
+        pred for t, pred in history if t >= window_start and pred is not None)
+    if sum(votes.values()) < MIN_VOTES:
+        return None
+    return votes.most_common(1)[0][0]
 
 
 def game_over():
@@ -128,13 +140,12 @@ while True:
 
     now = time.time()
     if state == "countdown":
-        history.append(live)
+        history.append((now, live))
 
     # 2) Round state machine
     if state == "countdown" and now - state_start >= COUNTDOWN:
-        votes = collections.Counter(h for h in history if h)
-        if votes:
-            player_move = votes.most_common(1)[0][0]
+        player_move = decide_from_window()
+        if player_move:
             computer_move = pick_computer_move(player_move)
             outcome = decide_winner(player_move, computer_move)
             score[outcome] += 1
@@ -143,7 +154,7 @@ while True:
             key = {"player": "wins", "computer": "losses", "draw": "draws"}[outcome]
             totals[key] += 1
         else:
-            player_move = computer_move = outcome = None
+            computer_move = outcome = None
         state, state_start = "result", now
 
     elif state == "result" and now - state_start >= RESULT_TIME:
@@ -176,6 +187,7 @@ while True:
     if state == "countdown":
         n = max(COUNTDOWN - int(now - state_start), 1)
         cv2.putText(frame, str(n), (w // 2 - 40, h // 2), FONT, 4, (0, 0, 255), 8)
+        cv2.putText(frame, "Hold your move steady!", (10, h - 60), FONT, 0.7, (0, 255, 255), 2)
 
     elif state == "result":
         if outcome is None:
@@ -208,7 +220,7 @@ while True:
         break
     if key == ord(" ") and state in ("idle", "result"):
         state, state_start = "countdown", now
-        history.clear()
+        history = []
     if key == ord("m"):
         cheat_mode = not cheat_mode
     if key == ord("t"):
