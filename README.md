@@ -1,6 +1,6 @@
 # Rock Paper Scissors with Machine Learning
 
-A webcam game where you play Rock, Paper, Scissors against the computer. The camera detects your hand with MediaPipe, and a classical ML model (SVM, KNN, Random Forest or Logistic Regression) recognizes your gesture.
+A webcam game where you play Rock, Paper, Scissors against the computer. The camera detects your hand with MediaPipe, and a classical ML model (SVM, KNN, Random Forest or Logistic Regression) recognizes your gesture ----> See [Rock_Paper_Scissors_Final_Report] for full results and methodology.
 
 ## Results
 
@@ -58,4 +58,3 @@ py -3.11 rps_game.py
 - The data comes from one person, so accuracy for other people may be lower.
 - Paper and Scissors are the most confused pair.
 - Requires a webcam and runs locally (it does not run in Google Colab).
-## See [Rock_Paper_Scissors_Final_Report] for full results and methodology.
