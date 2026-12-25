@@ -16,7 +16,7 @@ The file will install the required libraries (first time only, may take a few mi
 - Leave-one-session-out evaluation with the SVM (RBF): mean accuracy 98.4%, lowest session 88.3%.
 - Final test split: SVM 99.4%, KNN 99.4%, Random Forest 98.7%, Logistic Regression 98.9%.
 
-Full details are in [Final_Report.pdf](Final_Report.pdf).
+Full details are in [](Rock_Paper_Scissors_Final_Report).
 
 ## Manual Setup (for developers)
 
