@@ -12,11 +12,11 @@ BEATS = {"rock": "scissors", "scissors": "paper", "paper": "rock"}
 COUNTER = {v: k for k, v in BEATS.items()}  # the move that beats the given move
 
 COUNTDOWN = 3
-DECISION_WINDOW = 1.0    # only the last second of the countdown decides the move
-MIN_VOTES = 5            # at least this many confident frames in that window
+DECISION_WINDOW = 1.0    
+MIN_VOTES = 5            
 RESULT_TIME = 3
-WIN_SCORE = 5            # first to reach this score wins, change to 10 if you want
-CONF_THRESHOLD = 0.70    # below this confidence the hand is "unclear" and is not counted
+WIN_SCORE = 5            
+CONF_THRESHOLD = 0.70    
 
 # ===== Models =====
 MODEL_FILES = {
@@ -41,11 +41,11 @@ mp_draw = mp.solutions.drawing_utils
 cap = cv2.VideoCapture(0)
 FONT = cv2.FONT_HERSHEY_SIMPLEX
 
-score = {"player": 0, "computer": 0, "draw": 0}           # session score
-totals = {"wins": 0, "losses": 0, "draws": 0}             # all-time (memory only)
-history = []                                              # (timestamp, prediction) during countdown
-player_history = []                                       # your move in every past round
-state = "idle"                                            # idle -> countdown -> result -> (idle or gameover)
+score = {"player": 0, "computer": 0, "draw": 0}           
+totals = {"wins": 0, "losses": 0, "draws": 0}             
+history = []                                              
+player_history = []                                     
+state = "idle"                                            
 state_start = 0.0
 cheat_mode = False
 smart_mode = False
@@ -59,7 +59,7 @@ def decide_winner(p, c):
 
 
 def predict_player_move():
-    # Based only on past rounds, never on the current move
+    
     if len(player_history) < 2:
         return random.choice(MOVES)
     counts = collections.Counter(player_history)
@@ -84,7 +84,7 @@ def classify(raw):
 
 
 def decide_from_window():
-    # Only frames from the LAST second of the countdown are counted
+    # Only frames from the LAST second of the countdown are counte
     window_start = state_start + COUNTDOWN - DECISION_WINDOW
     votes = collections.Counter(
         pred for t, pred in history if t >= window_start and pred is not None)
