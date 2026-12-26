@@ -5,8 +5,6 @@ import cv2
 import mediapipe as mp
 from features import normalize_landmarks
 
-# Usage: py -3.11 collect_data.py <csv_file> <session_name>
-# Example: py -3.11 collect_data.py data/all_sessions.csv bright_daylight
 if len(sys.argv) < 3:
     print("Usage: py -3.11 collect_data.py <csv_file> <session_name>")
     sys.exit(1)
